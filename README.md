@@ -2,16 +2,24 @@
 
 Установка окружения
 
-1. Установлен Docker Desktop версии > 4.35.  
-2. Влючена feature Kubernetes (k8s vesion > 1.30). Если k8s использовался ранее, необходимо прожать `Reset kubernetes cluster`
-   
-![](img.png)  
+1. Установлен Docker Desktop версии > 4.35.
+2. Включена feature Kubernetes (k8s vesion > 1.30). Если k8s использовался ранее, необходимо прожать `Reset kubernetes cluster`
+3. Для Windows дополнительно должен быть установлен GitBash ![GitBash](https://git-scm.com/downloads/win)
 
-3. Для платформ linux и macos выполнить установочный скрипт install_knative_1_17_kourier.sh [install_knative_1_17_kourier.sh](install_knative_1_17_kourier.sh)    
+![](img.png)
+
+3. Для платформ linux и macos выполнить установочный скрипт install_knative_1_17_kourier.sh [install_knative_1_17_kourier.sh](install_knative_1_17_kourier.sh)
 ```shell
 ./install_knative_1_17_kourier.sh
 ```   
-Для платформы Windows дополнительно должен быть установлен GitBash или WSL2, с которых также можно запустить скрипт выше
+Для платформы Windows скрипт выполняется в приложении GitBash
+
+Если утилита kubectl, которая устанавливается внутри скрипта ранее уже использовалась, убедитесь, что используется правильный котекст.
+Ознакомьтесь со списком контекстов и переключите на `docker-docker` если он не является current
+```shell
+kubectl config get-contexts
+kubectl config use-context docker-desktop
+```
 
 4. Скрипт развернет следующее:
 - установит cmd tool kubectl
