@@ -10,6 +10,7 @@
 
 3. Для платформ linux и macos выполнить установочный скрипт install_knative_1_17_kourier.sh [install_knative_1_17_kourier.sh](install_knative_1_17_kourier.sh)
 ```shell
+chmod +x install_knative_1_17_kourier.sh
 ./install_knative_1_17_kourier.sh
 ```   
 Для платформы Windows скрипт выполняется в приложении GitBash
