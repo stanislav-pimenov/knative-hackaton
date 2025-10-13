@@ -4,7 +4,7 @@
 
 1. Установлен Docker Desktop версии > 4.35.
 2. Включена feature Kubernetes (k8s vesion > 1.30). Если k8s использовался ранее, необходимо прожать `Reset kubernetes cluster`
-3. Для Windows дополнительно должен быть установлен GitBash ![GitBash](https://git-scm.com/downloads/win)
+3. Для Windows дополнительно должен быть установлен GitBash [GitBash](https://git-scm.com/downloads/win)
 
 ![](img.png)
 
