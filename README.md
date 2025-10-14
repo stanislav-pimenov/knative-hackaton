@@ -82,3 +82,19 @@ spec:
 | `autoscaling.knative.dev/target `                           | `100`                         | Целевое количество запросов на контейнер для автоскейлинга.                                                                       |
 | `autoscaling.knative.dev/class`                             | `kpa.autoscaling.knative.dev` | Класс автоскейлинга: `kpa.autoscaling.knative.dev` (kpa по умолчанию) или `hpa` (классчический  Horizontal Pod Autoscaler из k8s. |
 | `autoscaling.knative.dev/metric`                            | `concurrency`                 | Тип метрики для автоскейлинга: `concurrency` или `rps` (запросы в секунду).                                                       |
+
+7. Агрегированные метрики по сервисам можно получить со служебного пода knative autoscaler. Например, чтобы получить RPS за stable period (autoscaler_stable_requests_per_second)
+
+```shell
+kubectl port-forward -n knative-serving autoscaler-6b8db7c449-grv7n 9090:9090
+```
+
+```
+$ curl http://localhost:9090/metrics | grep autoscaler_stable_requests_per_second
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0# HELP autoscaler_stable_requests_per_second Average requests-per-second over the stable window
+# TYPE autoscaler_stable_requests_per_second gauge
+autoscaler_stable_requests_per_second{configuration_name="echo",namespace_name="default",revision_name="echo-00001",service_name="echo"} 0.372881
+100 53529    0 53529    0     0  5608k      0 --:--:-- --:--:-- --:--:-- 5808k
+```
