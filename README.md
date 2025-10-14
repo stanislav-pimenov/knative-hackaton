@@ -39,11 +39,13 @@ default - его неймспейс
 knative.demo.com - домен прописанный для внешних вызовов в шаге 7 скрипта
 
 5. Если требуется использовать домен отличный от `knative.demo.com` в шаге 7 скрипта необходимо прописать его в `config-domain`.   
+
 ```shell
 echo "[Step 7] Patch config-domain with domain knative.demo.com"
 kubectl patch configmap/config-domain --namespace knative-serving --type merge --patch "{\"data\":{\"knative.demo.com\":\"\"}}"
-```.  
-7. Свои наработки можно запускать аналогично echo сервису из шага 5, меняя image и env переменные если нужно
+```   
+
+6. Свои наработки можно запускать аналогично echo сервису из шага 5, меняя image и env переменные если нужно
 
 ```yaml
 apiVersion: serving.knative.dev/v1
