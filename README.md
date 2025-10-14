@@ -31,8 +31,19 @@ kubectl config use-context docker-desktop
 ```shell
 curl -H "Host: echo.default.knative.demo.com" 'http://localhost:80/api/v1/metrics?param=value'
 {"host":{"hostname":"echo.default.knative.demo.com","ip":"::ffff:127.0.0.1","ips":[]},"http":{"method":"GET","baseUrl":"","originalUrl":"/api/v1/metrics?param=value","protocol":"http"},"request":{"params":{"0":"/api/v1/metrics"},"query":{"param":"value"},"cookies":{},"body":{},"headers":{"host":"echo.default.knative.demo.com","user-agent":"curl/8.7.1","accept":"*/*","forwarded":"for=10.1.0.158;proto=http","k-proxy-request":"activator","x-forwarded-for":"10.1.0.158, 10.1.0.155","x-forwarded-proto":"http","x-request-id":"14dc2cd1-3e69-4116-bd26-ffc1e74573be"}},"environment":{"PATH":"/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin","HOSTNAME":"echo-00005-deployment-98847545f-9csbk","EXAMPLE_ENV":"value","PORT":"80","K_REVISION":"echo-00005","K_CONFIGURATION":"echo","K_SERVICE":"echo","KUBERNETES_PORT_443_TCP_ADDR":"10.96.0.1","KUBERNETES_SERVICE_HOST":"10.96.0.1","KUBERNETES_SERVICE_PORT":"443","KUBERNETES_SERVICE_PORT_HTTPS":"443","KUBERNETES_PORT":"tcp://10.96.0.1:443","KUBERNETES_PORT_443_TCP":"tcp://10.96.0.1:443","KUBERNETES_PORT_443_TCP_PROTO":"tcp","KUBERNETES_PORT_443_TCP_PORT":"443","NODE_VERSION":"20.11.0","YARN_VERSION":"1.22.19","HOME":"/root"}}
-```   
-4. Свои наработки можно запускать аналогично echo сервису из шага 5, меняя image и env переменные если нужно
+```
+
+Хост `echo.default.knative.demo.com` состоит из следующих частей
+echo - имя сервиса
+default - его неймспейс
+knative.demo.com - домен прописанный для внешних вызовов в шаге 7 скрипта
+
+5. Если требуется использовать домен отличный от `knative.demo.com` в шаге 7 скрипта необходимо прописать его в `config-domain`.   
+```shell
+echo "[Step 7] Patch config-domain with domain knative.demo.com"
+kubectl patch configmap/config-domain --namespace knative-serving --type merge --patch "{\"data\":{\"knative.demo.com\":\"\"}}"
+```.  
+7. Свои наработки можно запускать аналогично echo сервису из шага 5, меняя image и env переменные если нужно
 
 ```yaml
 apiVersion: serving.knative.dev/v1

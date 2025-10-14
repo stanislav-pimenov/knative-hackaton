@@ -79,7 +79,7 @@ EOF
 echo "[Step 6] Waiting for echo service to be ready"
 kubectl wait ksvc echo --all --timeout=300s --for=condition=Ready
 
-echo "[Step 7] Patch confi-domain with domain knative.demo.com"
+echo "[Step 7] Patch config-domain with domain knative.demo.com"
 kubectl patch configmap/config-domain --namespace knative-serving --type merge --patch "{\"data\":{\"knative.demo.com\":\"\"}}"
 
 echo '[Step 8] curl -H "Host: echo.default.knative.demo.com" '\''http://localhost:80/api/v1?param=value'\'''
