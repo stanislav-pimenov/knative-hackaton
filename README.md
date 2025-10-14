@@ -85,6 +85,8 @@ spec:
 
 7. Агрегированные метрики по сервисам можно получить со служебного пода knative autoscaler. Например, чтобы получить RPS за [stable window](https://github.com/knative/serving/blob/main/docs/serving-api.md#metricspec) (autoscaler_stable_requests_per_second)
 
+Метрки аггрегигируются с сайдкара `queue-proxy` предоставляемому каждому поду платформой knative. Подойдут ли уже эти метрики для автоскейлинга или нет, каждая команда решает для себя сама
+
 ```shell
 kubectl port-forward -n knative-serving autoscaler-6b8db7c449-grv7n 9090:9090
 ```
