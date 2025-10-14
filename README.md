@@ -83,9 +83,8 @@ spec:
 | `autoscaling.knative.dev/class`                             | `kpa.autoscaling.knative.dev` | Класс автоскейлинга: `kpa.autoscaling.knative.dev` (kpa по умолчанию) или `hpa` (классчический  Horizontal Pod Autoscaler из k8s. |
 | `autoscaling.knative.dev/metric`                            | `concurrency`                 | Тип метрики для автоскейлинга: `concurrency` или `rps` (запросы в секунду).                                                       |
 
-7. Агрегированные метрики по сервисам можно получить со служебного пода knative autoscaler. Например, чтобы получить RPS за [stable window](https://github.com/knative/serving/blob/main/docs/serving-api.md#metricspec) (autoscaler_stable_requests_per_second)
+7. Агрегированные метрики по autoscaling по сервисам можно получить со служебного пода knative autoscaler. Например, чтобы получить RPS за [stable window](https://github.com/knative/serving/blob/main/docs/serving-api.md#metricspec) (autoscaler_stable_requests_per_second)
 
-Метрки аггрегигируются с сайдкара `queue-proxy` предоставляемому каждому поду платформой knative. Подойдут ли уже эти метрики для автоскейлинга или нет, каждая команда решает для себя сама
 
 ```shell
 kubectl port-forward -n knative-serving autoscaler-6b8db7c449-grv7n 9090:9090
@@ -100,3 +99,4 @@ $ curl http://localhost:9090/metrics | grep autoscaler_stable_requests_per_secon
 autoscaler_stable_requests_per_second{configuration_name="echo",namespace_name="default",revision_name="echo-00001",service_name="echo"} 0.372881
 100 53529    0 53529    0     0  5608k      0 --:--:-- --:--:-- --:--:-- 5808k
 ```
+Метрки аггрегигируются с сайдкара `queue-proxy`, предоставляемому каждому поду платформой knative. Подойдут ли уже эти метрики для автоскейлинга или нет, каждая команда решает для себя сама
